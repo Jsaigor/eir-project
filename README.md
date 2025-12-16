@@ -8,11 +8,9 @@ Proyecto demo: API en Node.js + Express y Firestore para gestionar listas (black
 ## Instalación rápida (Windows)
 1. Abrí Windows Terminal / PowerShell.
 2. Entrá a la carpeta 'eir-project'.
-3. 
-pm install
+3. pm install
 4. Configurá variables en un archivo .env (copia .env.example).
-5. 
-pm start
+5. pm start
 
 ## Endpoints
 - GET /api/check?type=imei|imsi&value=<valor>
