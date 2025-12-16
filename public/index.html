@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="
+        default-src 'self';
+        script-src 'self';
+        connect-src 'self';
+        style-src 'self' 'unsafe-inline';
+      ">
+    <title>EIR Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSP simple -->
+    <meta http-equiv="Content-Security-Policy"
+          content="
+            default-src 'self';
+            script-src 'self' 'unsafe-inline';
+            connect-src 'self';
+            style-src 'self' 'unsafe-inline';
+          ">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 {
+            margin-top: 25px;
+        }
+
+        .section {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button, textarea {
+            padding: 8px;
+            font-size: 15px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+            background: #007bff;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+            button:disabled {
+                background: #aaa;
+                cursor: not-allowed;
+            }
+
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            display: none;
+        }
+
+            .result.show {
+                display: block;
+            }
+
+            .result.ok {
+                background: #e7ffe7;
+                border: 1px solid #3cb43c;
+            }
+
+            .result.err {
+                background: #ffe7e7;
+                border: 1px solid #b43c3c;
+            }
+
+        .small {
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>EIR – Panel Público</h1>
+
+    <!-- 🔍 CONSULTA -->
+    <div class="section">
+        <h2>Consultar IMEI / IMSI</h2>
+
+        <label>Tipo</label>
+        <select id="typeCheck">
+            <option value="imei">IMEI</option>
+            <option value="imsi">IMSI</option>
+        </select>
+
+        <label>Valor</label>
+        <input id="valueCheck" maxlength="20" placeholder="Ingrese IMEI o IMSI">
+
+        <button id="btnCheck">Consultar</button>
+
+        <div id="checkResult" class="result"></div>
+    </div>
+
+    <!-- ➕ ALTA IMEI -->
+    <div class="section">
+        <h2>Agregar IMEI a una lista</h2>
+
+        <form id="addForm">
+            <label>IMEI (15 dígitos)</label>
+            <input id="imeiInput"
+                   maxlength="15"
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   placeholder="Ingrese IMEI">
+
+            <div class="small">
+                Faltan <strong id="charsLeft">15</strong> dígitos
+            </div>
+
+            <label>Lista</label>
+            <select id="listCode">
+                <option value="LNN">LNN - Lista Negra Nacional</option>
+                <option value="LNP">LNP - Lista Negra Propietario</option>
+                <option value="LBN">LBN - Lista Blanca Nacional</option>
+            </select>
+
+            <label>Razón</label>
+            <textarea id="reason" rows="3" placeholder="Motivo (opcional)"></textarea>
+
+            <button id="submitAdd" type="submit" disabled>Agregar</button>
+        </form>
+
+        <div id="addResult" class="result"></div>
+    </div>
+
+    <!-- JS PRINCIPAL -->
+    <script src="./app.js"></script>
+
+    <!-- ✅ LÓGICA DE VALIDACIÓN IMEI -->
+    <script>
+        const imeiInput = document.getElementById('imeiInput');
+        const charsLeft = document.getElementById('charsLeft');
+        const submitAdd = document.getElementById('submitAdd');
+
+        imeiInput.addEventListener('input', () => {
+            // Solo números
+            imeiInput.value = imeiInput.value.replace(/\D/g, '');
+
+            const len = imeiInput.value.length;
+            const remaining = 15 - len;
+
+            charsLeft.textContent = remaining > 0 ? remaining : 0;
+
+            // Habilitar SOLO si tiene exactamente 15 dígitos
+            submitAdd.disabled = (len !== 15);
+        });
+    </script>
+
+</body>
+</html>
